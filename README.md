@@ -1,6 +1,10 @@
 # NUSANTARA VOYAGER — Make the best space exploration game
 
-**Bounty:** make.fun — "Make the best space exploration game", $175, 50 places paid.
+[![make.fun](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/dimasbaroroh/nusantara-voyager/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/dimasbaroroh/nusantara-voyager/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+
+**Bounty:** [make.fun — "Make the best space exploration game"](https://make.fun/bounty/best-space-exploration-game-20261204-1200), $175, 50 places paid.
 **Deadline:** Mon 7 Dec 2026, 12:00 UTC = **19:00 WIB, 7 Dec 2026**.
 **Status:** playable game built; not submitted (submission needs the maker's
 make.fun account / wallet — that step is Dimas's, not done here).
