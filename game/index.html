@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUSANTARA VOYAGER — Survei Sistem Bintang Nusantara</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-top">
+      <div class="hud-box" id="hud-ship">
+        <div class="hud-title">KAPAL SURVEI &ldquo;GARUDA-1&rdquo;</div>
+        <div class="bar-row"><span>BAHAN BAKAR</span><div class="bar"><div id="fuel-bar" class="fill fuel"></div></div><b id="fuel-num">100</b></div>
+        <div class="bar-row"><span>LAMBUNG</span><div class="bar"><div id="hull-bar" class="fill hull"></div></div><b id="hull-num">100</b></div>
+        <div class="hud-stats">
+          <span>KEC <b id="stat-speed">0</b> m/s</span>
+          <span>ARAH <b id="stat-heading">000&deg;</b></span>
+          <span>WAKTU <b id="stat-time">00:00</b></span>
+        </div>
+      </div>
+      <div class="hud-box" id="hud-cargo">
+        <div class="hud-title">KARGO &amp; SUMBER DAYA</div>
+        <div id="cargo-list">
+          <div>🌶 Rempah <b id="res-rempah">0</b></div>
+          <div>💎 Kristal <b id="res-kristal">0</b></div>
+          <div>🧊 Helium-3 <b id="res-helium">0</b></div>
+          <div>⛏ Bijih Langka <b id="res-bijih">0</b></div>
+        </div>
+        <div id="survey-count">PLANET DISURVEI: <b id="survey-num">0 / 4</b></div>
+      </div>
+      <div class="hud-box" id="hud-map-box">
+        <div class="hud-title">PETA SISTEM</div>
+        <canvas id="minimap" width="200" height="140"></canvas>
+        <div id="target-line">TARGET: <b id="target-name">—</b> <span id="target-dist"></span></div>
+      </div>
+    </div>
+    <div id="hud-bottom">
+      <div id="log-panel">
+        <div class="hud-title">LOG MISI</div>
+        <ul id="log-list"></ul>
+      </div>
+      <div id="hint">WASD / Panah = terbang &nbsp;•&nbsp; Klik planet = target &nbsp;•&nbsp; E = survei<br>Shift = dorong &nbsp;•&nbsp; P = jeda &nbsp;•&nbsp; H = bantuan &nbsp;•&nbsp; M = suara</div>
+    </div>
+    <div id="survey-progress" class="hidden">
+      <div id="survey-label">MENSURVEI…</div>
+      <div class="bar big"><div id="survey-bar" class="fill survey"></div></div>
+    </div>
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="screen-start" class="screen">
+    <div class="panel">
+      <div class="kicker">MAKE.FUN BOUNTY &bull; GAME EKSPLORASI ANTARIKSA</div>
+      <h1>NUSANTARA<br>VOYAGER</h1>
+      <p class="story">Tahun 2147. Kapal survei <b>Garuda-1</b> memasuki sistem bintang fiktif
+      <b>Nusantara</b> — empat planet yang dinamai dari kepulauan Indonesia.
+      Tugasmu: survei keempat planet, kumpulkan sumber dayanya, dan pulang
+      dengan lambung utuh sebelum bahan bakar habis.</p>
+      <div class="planets-preview">
+        <span><i class="dot jawa"></i> Jawa Prime — Rempah</span>
+        <span><i class="dot borneo"></i> Borneo-9 — Kristal</span>
+        <span><i class="dot sumatra"></i> Sumatra Drift — Helium-3</span>
+        <span><i class="dot papua"></i> Papua Deep — Bijih Langka</span>
+      </div>
+      <div class="controls-grid">
+        <div><b>WASD / Panah</b><span>Terbang</span></div>
+        <div><b>Klik mouse</b><span>Kunci target planet</span></div>
+        <div><b>E</b><span>Survei saat di cincin orbit</span></div>
+        <div><b>Shift</b><span>Dorong cepat (boros bahan bakar)</span></div>
+        <div><b>P</b><span>Jeda</span></div>
+        <div><b>H / M / R</b><span>Bantuan / Suara / Ulang</span></div>
+      </div>
+      <button id="btn-start">▶ &nbsp;MULAI MISI</button>
+      <p class="fine">Isi bahan bakar di <b>Stasiun Merdeka</b>. Jauhi bintang Surya Nusantara dan asteroid — lambungmu tidak abadi.</p>
+    </div>
+  </div>
+
+  <!-- PAUSE / HELP -->
+  <div id="screen-pause" class="screen hidden">
+    <div class="panel small">
+      <h2>JEDA</h2>
+      <p>Misi dijeda. Kapal melayang aman di tempat.</p>
+      <p class="keys">WASD terbang • Klik = target • E = survei • Shift = dorong<br>P = lanjut • R = mulai dari awal • M = suara</p>
+      <button id="btn-resume">LANJUTKAN</button>
+      <button id="btn-restart2" class="ghost">MULAI DARI AWAL</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="screen-over" class="screen hidden">
+    <div class="panel small">
+      <h2 class="danger">MISI GAGAL</h2>
+      <p id="over-reason">Bahan bakar habis di tengah kehampaan.</p>
+      <p id="over-stats"></p>
+      <button id="btn-retry">🔄 &nbsp;COBA LAGI</button>
+    </div>
+  </div>
+
+  <!-- WIN -->
+  <div id="screen-win" class="screen hidden">
+    <div class="panel small">
+      <h2 class="gold">★ MISI SELESAI ★</h2>
+      <p>Keempat planet Nusantara berhasil disurvei. Data dan kargo kembali ke Bumi dengan selamat.</p>
+      <p id="win-stats"></p>
+      <button id="btn-again">🚀 &nbsp;TERBANG LAGI</button>
+      <button id="btn-continue" class="ghost">JELAJAH BEBAS</button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

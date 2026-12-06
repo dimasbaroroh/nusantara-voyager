@@ -1,0 +1,69 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #04060f; overflow: hidden; }
+body { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: #dfe8ff; }
+#wrap { position: relative; width: 100vw; height: 100vh; background: #04060f; }
+#game { display: block; width: 100vw; height: 100vh; }
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#hud-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 12px; align-items: flex-start; }
+.hud-box { background: rgba(6, 14, 34, 0.78); border: 1px solid rgba(110, 180, 255, 0.35); border-radius: 10px; padding: 10px 12px; backdrop-filter: blur(2px); }
+.hud-title { font-size: 11px; letter-spacing: 2px; color: #7ec8ff; margin-bottom: 6px; font-weight: 700; }
+#hud-ship { width: 320px; }
+.bar-row { display: flex; align-items: center; gap: 8px; font-size: 11px; margin: 4px 0; }
+.bar-row span { width: 92px; letter-spacing: 1px; color: #a9c2e8; }
+.bar-row b { width: 28px; text-align: right; }
+.bar { flex: 1; height: 10px; background: #0c1a33; border-radius: 5px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); }
+.bar.big { height: 14px; }
+.fill { height: 100%; width: 100%; transition: width 0.15s linear; }
+.fill.fuel { background: linear-gradient(90deg, #ffb020, #ffe066); }
+.fill.hull { background: linear-gradient(90deg, #2ee6a8, #7dffd4); }
+.fill.hull.low { background: linear-gradient(90deg, #ff5a5a, #ff9a5a); }
+.fill.survey { background: linear-gradient(90deg, #4da3ff, #a8e6ff); }
+.hud-stats { display: flex; gap: 14px; font-size: 12px; margin-top: 6px; color: #a9c2e8; }
+.hud-stats b { color: #fff; }
+#hud-cargo { width: 230px; }
+#cargo-list { font-size: 13px; line-height: 1.7; }
+#cargo-list b { float: right; color: #ffe066; }
+#survey-count { margin-top: 6px; font-size: 12px; color: #7ec8ff; }
+#survey-count b { color: #fff; }
+#hud-map-box { margin-left: auto; text-align: center; }
+#minimap { display: block; background: #050a18; border-radius: 6px; border: 1px solid rgba(110,180,255,0.25); }
+#target-line { font-size: 11px; margin-top: 5px; color: #a9c2e8; }
+#target-line b { color: #ffe066; }
+#hud-bottom { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 12px; align-items: flex-end; }
+#log-panel { width: 460px; max-width: 55vw; background: rgba(6,14,34,0.78); border: 1px solid rgba(110,180,255,0.35); border-radius: 10px; padding: 10px 12px; }
+#log-list { list-style: none; font-size: 12.5px; line-height: 1.65; }
+#log-list li { color: #cfe0ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#log-list li:first-child { color: #ffe066; }
+#log-list li .t { color: #5f7ea8; margin-right: 6px; }
+#hint { margin-left: auto; font-size: 11.5px; color: #8fb0d8; background: rgba(6,14,34,0.6); border-radius: 8px; padding: 8px 10px; max-width: 420px; text-align: right; line-height: 1.6; }
+#survey-progress { position: absolute; left: 50%; bottom: 110px; transform: translateX(-50%); width: 340px; background: rgba(6,14,34,0.85); border: 1px solid rgba(110,180,255,0.5); border-radius: 10px; padding: 10px 14px; text-align: center; }
+#survey-label { font-size: 12px; letter-spacing: 2px; color: #a8e6ff; margin-bottom: 6px; }
+#toast { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); background: rgba(255, 224, 102, 0.95); color: #1a1200; font-weight: 700; font-size: 14px; padding: 8px 18px; border-radius: 20px; box-shadow: 0 4px 18px rgba(0,0,0,0.5); }
+
+/* ---------- Screens ---------- */
+.screen { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, rgba(4,10,28,0.55), rgba(2,4,12,0.88)); z-index: 10; }
+.panel { width: 640px; max-width: 92vw; max-height: 94vh; overflow-y: auto; background: rgba(7, 16, 38, 0.92); border: 1px solid rgba(126, 200, 255, 0.45); border-radius: 16px; padding: 28px 32px; text-align: center; box-shadow: 0 0 60px rgba(60, 140, 255, 0.25); }
+.panel.small { width: 480px; }
+.kicker { font-size: 11px; letter-spacing: 3px; color: #7ec8ff; font-weight: 700; }
+.panel h1 { font-size: 52px; line-height: 0.95; letter-spacing: 4px; color: #fff; margin: 10px 0 14px; text-shadow: 0 0 24px rgba(90, 170, 255, 0.8); }
+.panel h2 { font-size: 34px; letter-spacing: 2px; color: #fff; margin-bottom: 10px; }
+.panel h2.danger { color: #ff6b6b; }
+.panel h2.gold { color: #ffe066; }
+.story { font-size: 15px; line-height: 1.65; color: #cfe0ff; margin-bottom: 16px; }
+.planets-preview { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; font-size: 13px; margin-bottom: 18px; color: #dfe8ff; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.dot.jawa { background: #e07840; } .dot.borneo { background: #4ecb71; }
+.dot.sumatra { background: #5ab8ff; } .dot.papua { background: #b678e8; }
+.controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; margin-bottom: 20px; }
+.controls-grid div { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.controls-grid b { display: block; color: #ffe066; font-size: 12px; }
+.controls-grid span { color: #a9c2e8; }
+button { pointer-events: auto; cursor: pointer; background: linear-gradient(180deg, #ffb020, #f08c00); color: #1a1200; border: none; border-radius: 10px; padding: 13px 28px; font-size: 16px; font-weight: 800; letter-spacing: 1px; box-shadow: 0 4px 20px rgba(255, 176, 32, 0.4); }
+button:hover { filter: brightness(1.12); }
+button.ghost { background: transparent; color: #7ec8ff; border: 1px solid rgba(126,200,255,0.5); box-shadow: none; margin-left: 8px; }
+.fine { font-size: 12px; color: #8fb0d8; margin-top: 14px; line-height: 1.6; }
+.keys { font-size: 13px; color: #a9c2e8; line-height: 1.8; margin: 10px 0 16px; }
+#over-stats, #win-stats { font-size: 14px; line-height: 1.8; color: #dfe8ff; margin: 12px 0 18px; white-space: pre-line; }
